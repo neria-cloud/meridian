@@ -11382,7 +11382,7 @@
       "get": {
         "operationId": "getUserGovernance",
         "summary": "Get user governance",
-        "description": "Meridian readback extension: the persisted policy, including the budget IDs the budget-state endpoint accepts. Usage is read through the budget-state API.",
+        "description": "Meridian readback extension: the persisted policy, including the budget IDs the budget-state endpoint accepts and each budget's and the rate limit's projected usage. Requires the user-governance edition capability and global budget.read and rate_limit.read grants, except that a user may read its own policy; writing it always needs a global grant.",
         "tags": [
           "Governance"
         ],
@@ -86902,7 +86902,7 @@
         }
       },
       "VirtualKeyCreateForbidden": {
-        "description": "The caller lacks `vk.create` at the owner's plane (a create naming `user_id` is authorized at the global plane), or the body names `user_id` on an edition without the `user_governance` license feature (`{\"error\":\"license_violation\",\"feature\":\"user_governance\"}`).",
+        "description": "The caller lacks `vk.create` at the owner's plane (a create naming `user_id` is authorized at that user's path, where the user itself may create its own keys; one that also sets `mcp_configs` is authorized at the global plane), or the body names `user_id` on an edition without the `user_governance` license feature (`{\"error\":\"license_violation\",\"feature\":\"user_governance\"}`).",
         "content": {
           "application/json": {
             "schema": {
